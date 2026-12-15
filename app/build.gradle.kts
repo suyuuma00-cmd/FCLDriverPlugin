@@ -9,10 +9,10 @@ android {
 
     defaultConfig {
         applicationId = "com.mio.plugin.renderer"
-        minSdk = 26
+        minSdk = 31
         targetSdk = 34
         versionCode = 1
-        versionName = "1.0"
+        versionName = "27.0.0-devel-r10"
     }
 
     buildTypes {
@@ -20,28 +20,28 @@ android {
             isMinifyEnabled = false
         }
         configureEach {
-            //应用名
-            //app name
-            resValue("string","app_name","Turnip 24.3.2")
-            //包名后缀
-            //package name Suffix
-            applicationIdSuffix = ".turnip2432"
+            // App name
+            resValue("string", "app_name", "PanVK Mali 27.0.0")
 
-            //驱动在启动器内显示的名称
-            //The name displayed by the driver in the launcher
-            manifestPlaceholders["driver"] = "Turnip 24.3.2"
-            //驱动库文件名（须存在于 src/main/jniLibs/<abi>/ 下）
-            //Driver library file name (must exist under src/main/jniLibs/<abi>/)
-            manifestPlaceholders["driverLib"] = "libvulkan_freedreno.so"
-            //驱动适配的 GPU 家族：adreno / mali / any
-            //The GPU family the driver targets: adreno / mali / any
-            manifestPlaceholders["driverGpu"] = "adreno"
+            // Package name suffix
+            applicationIdSuffix = ".panvk270r10"
+
+            // Driver name displayed in FCL
+            manifestPlaceholders["driver"] = "PanVK Mali 27.0.0-devel-r10"
+
+            // Vulkan driver library
+            manifestPlaceholders["driverLib"] = "libvulkan_panfrost.so"
+
+            // GPU family
+            manifestPlaceholders["driverGpu"] = "mali"
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
     }
+
     kotlinOptions {
         jvmTarget = "1.8"
     }
